@@ -2,6 +2,8 @@
 
 랜덤 객체를 생성하는 Java 라이브러리입니다.
 
+[웹사이트](https://cassiiopeia.github.io/suh-random-engine/) · [문서](docs) · [태그](https://github.com/Cassiiopeia/suh-random-engine/tags)
+
 ## 기능
 
 - 랜덤 닉네임 생성: 형용사와 명사를 조합해 자연스러운 닉네임 생성 (약 960,000 조합 가능)

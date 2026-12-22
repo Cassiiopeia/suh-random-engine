@@ -1,0 +1,214 @@
+{
+  "lang": "ko",
+  "page": "index.html",
+  "title": "SUH Random Engine: 랜덤 닉네임을 만드는 Java 라이브러리",
+  "description": "형용사와 명사를 조합해 약 96만 가지 랜덤 닉네임을 만드는 Java 라이브러리. 한국어와 영어, 숫자·UUID 접미사, 성인용·정치인 닉네임을 지원합니다.",
+  "og_image": "https://cassiiopeia.github.io/suh-random-engine/og.png",
+  "brand": "SUH Random Engine",
+  "mark": "R",
+  "accent": "#a16207",
+  "accent_deep": "#7c4a03",
+  "tint": "#fbf0d2",
+  "ring": "#f5e2ab",
+  "repo_url": "https://github.com/Cassiiopeia/suh-random-engine",
+  "skip": "본문으로 건너뛰기",
+  "nav_label": "페이지 안 이동",
+  "links_label": "다른 페이지",
+  "nav": {
+    "features": "특징",
+    "start": "시작하기",
+    "kinds": "닉네임 종류",
+    "faq": "질문"
+  },
+  "docs": {
+    "label": "문서",
+    "href": "https://github.com/Cassiiopeia/suh-random-engine/tree/main/docs"
+  },
+  "hero": {
+    "tag": "랜덤 닉네임 Java 라이브러리",
+    "h1_1": "자연스러운",
+    "h1_em": "랜덤 닉네임",
+    "h1_3": "한 줄로",
+    "lead": "형용사와 명사를 조합해 약 960,000가지 닉네임을 만듭니다. <code>SuhRandomKit</code> 빌더 하나로 한국어와 영어, 숫자와 UUID 접미사까지 고릅니다.",
+    "cta": "1분 만에 붙이기",
+    "cta_href": "#start",
+    "second": "문서 보기",
+    "second_href": "https://github.com/Cassiiopeia/suh-random-engine/tree/main/docs"
+  },
+  "card": {
+    "title": "Example.java",
+    "lines": [
+      "{m}// 빌더로 한 번 만들고 계속 씁니다{/m}",
+      "SuhRandomKit kit = SuhRandomKit.{a}builder(){/a}",
+      "    .locale({a}\"ko\"{/a})",
+      "    .numberLength({a}4{/a})",
+      "    .uuidLength({a}4{/a})",
+      "    .build();"
+    ]
+  },
+  "output": {
+    "title": "console",
+    "lines": [
+      "kit.simpleNickname()      {g}멋진고양이{/g}",
+      "kit.nicknameWithNumber()  {g}멋진고양이-1234{/g}",
+      "kit.nicknameWithUuid()    {g}멋진고양이-abcd{/g}",
+      "{m}// 영어로: .locale(\"en\") -> CoolCat{/m}"
+    ]
+  },
+  "features": {
+    "title": "닉네임 고민은 라이브러리에 맡기기",
+    "lead": "단어 목록과 조합은 라이브러리가 들고 있고, 프로젝트에서는 원하는 형태만 고릅니다.",
+    "items": [
+      {
+        "h": "약 96만 가지 조합",
+        "p": "형용사와 명사를 조합해 자연스러운 닉네임을 만듭니다. 예: <code>멋진고양이</code>."
+      },
+      {
+        "h": "숫자·UUID 접미사",
+        "p": "<code>nicknameWithNumber()</code>는 <code>-1234</code>, <code>nicknameWithUuid()</code>는 <code>-abcd</code>를 붙입니다. 길이는 빌더에서 정합니다."
+      },
+      {
+        "h": "한국어와 영어",
+        "p": "<code>locale(\"ko\")</code>면 <code>멋진고양이</code>, <code>locale(\"en\")</code>이면 <code>CoolCat</code>. <code>\"한글\"</code>, <code>\"KOREAN\"</code>처럼 적어도 알아듣습니다."
+      },
+      {
+        "h": "정치인 닉네임",
+        "p": "형용사와 정치인 이름을 조합합니다. 실제 정치적 견해를 대변하지 않는, 순수하게 재미를 위한 기능입니다."
+      },
+      {
+        "h": "성인용 닉네임",
+        "p": "성인용 형용사와 명사를 조합합니다. 만 19세 이상만 쓸 수 있고, 사용자 동의를 받은 뒤에만 켭니다."
+      },
+      {
+        "h": "Spring Boot도, 순수 Java도",
+        "p": "빌더로 만든 <code>SuhRandomKit</code>을 서비스 필드에 두면 Spring Boot에서도, <code>main</code>에서도 똑같이 씁니다."
+      }
+    ]
+  },
+  "start": {
+    "title": "1분 만에 붙이기",
+    "lead": "라이브러리는 SUH Nexus 저장소에서 받습니다. 최신 버전은 <a href=\"https://github.com/Cassiiopeia/suh-random-engine/tags\">태그 목록</a>에서 확인하세요.",
+    "steps": [
+      {
+        "h": "저장소와 의존성을 추가합니다",
+        "p": "<code>x.x.x</code>는 최신 버전으로 바꿔 주세요. 저장소가 HTTP라서 Gradle 7 이상은 <code>allowInsecureProtocol</code>이 필요합니다.",
+        "tabs": [
+          {
+            "label": "Gradle",
+            "code": "repositories {\n    mavenCentral()\n    maven {\n        url \"http://suh-project.synology.me:9999/repository/maven-releases/\"\n        allowInsecureProtocol = true\n    }\n}\n\ndependencies {\n    implementation 'me.suhsaechan:suh-random-engine:x.x.x'\n}"
+          },
+          {
+            "label": "Maven",
+            "code": "<repositories>\n    <repository>\n        <id>suh-nexus</id>\n        <url>http://suh-project.synology.me:9999/repository/maven-releases/</url>\n    </repository>\n</repositories>\n\n<dependency>\n    <groupId>me.suhsaechan</groupId>\n    <artifactId>suh-random-engine</artifactId>\n    <version>x.x.x</version>\n</dependency>"
+          }
+        ]
+      },
+      {
+        "h": "빌더로 만들고 닉네임을 꺼냅니다",
+        "p": "언어와 접미사 길이를 정해 두면 같은 설정으로 계속 만듭니다.",
+        "tabs": [
+          {
+            "label": "Java",
+            "code": "SuhRandomKit kit = SuhRandomKit.builder()\n    .locale(\"ko\")\n    .numberLength(4)\n    .uuidLength(4)\n    .build();\n\nString nickname = kit.simpleNickname();"
+          }
+        ]
+      },
+      {
+        "h": "길이는 호출할 때도 바꿀 수 있습니다",
+        "p": "접미사가 붙는 메서드는 길이를 인자로 받습니다.",
+        "tabs": [
+          {
+            "label": "Java",
+            "code": "kit.politicianNicknameWithNumber(6); // 6자리 숫자\nkit.politicianNicknameWithUuid(8);   // 8자리 UUID"
+          }
+        ]
+      }
+    ]
+  },
+  "table": {
+    "id": "kinds",
+    "title": "닉네임 종류",
+    "lead": "세 가지 닉네임마다 접미사 없는 것, 숫자, UUID 세 형태가 있습니다.",
+    "head": [
+      "메서드",
+      "만드는 것"
+    ],
+    "rows": [
+      [
+        "<code>simpleNickname()</code>",
+        "멋진고양이",
+        "ok"
+      ],
+      [
+        "<code>nicknameWithNumber()</code>",
+        "멋진고양이-1234",
+        "ok"
+      ],
+      [
+        "<code>nicknameWithUuid()</code>",
+        "멋진고양이-abcd",
+        "ok"
+      ],
+      [
+        "<code>politicianNickname()</code>, <code>...WithNumber()</code>, <code>...WithUuid()</code>",
+        "형용사 + 정치인 이름",
+        "ac"
+      ],
+      [
+        "<code>matureNickname()</code>, <code>...WithNumber()</code>, <code>...WithUuid()</code>",
+        "만 19세 이상, 동의 후",
+        "warn"
+      ]
+    ],
+    "note": "전체 사용 예는 <a href=\"https://github.com/Cassiiopeia/suh-random-engine#readme\">README</a>에 있습니다."
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "items": [
+      {
+        "q": "의존성을 받지 못해요.",
+        "a": "Gradle 7 이상은 HTTP 저장소에 <code>allowInsecureProtocol = true</code>가 필요합니다. 저장소 주소에 접근할 수 있는지, 방화벽이 9999 포트를 막지 않는지도 확인해 주세요. 자세한 내용은 <a href=\"https://github.com/Cassiiopeia/suh-random-engine/blob/main/docs/troubleshooting.md\">문제 해결</a> 문서에 있습니다."
+      },
+      {
+        "q": "성인용 닉네임은 어떻게 켜나요?",
+        "a": "빌더에서 <code>enableAdultContent(true)</code>를 켜고 <code>matureNickname()</code>을 부릅니다. 그 전에 앱에서 사용자에게 만 19세 이상인지, 사용 책임이 사용자에게 있다는 것, 불법적인 용도로 쓰지 않는다는 것에 명시적인 동의를 받아야 합니다."
+      },
+      {
+        "q": "정치인 닉네임은 정치적 의견인가요?",
+        "a": "아닙니다. 현직 및 전직 정치인 이름을 쓰지만 실제 정치적 견해나 의견을 대변하지 않으며, 순수하게 재미를 위한 기능입니다."
+      },
+      {
+        "q": "최신 버전은 어디서 보나요?",
+        "a": "<a href=\"https://github.com/Cassiiopeia/suh-random-engine/tags\">태그 목록</a>에서 확인하세요. 버전마다 바뀐 내용은 README의 변경 이력에 있습니다."
+      },
+      {
+        "q": "문의는 어디로 하나요?",
+        "a": "<a href=\"https://github.com/Cassiiopeia/suh-random-engine/issues\">GitHub 이슈</a>로 남겨 주세요."
+      }
+    ]
+  },
+  "links": [
+    {
+      "label": "소스",
+      "href": "https://github.com/Cassiiopeia/suh-random-engine"
+    },
+    {
+      "label": "문서",
+      "href": "https://github.com/Cassiiopeia/suh-random-engine/tree/main/docs"
+    },
+    {
+      "label": "태그",
+      "href": "https://github.com/Cassiiopeia/suh-random-engine/tags"
+    },
+    {
+      "label": "이슈",
+      "href": "https://github.com/Cassiiopeia/suh-random-engine/issues"
+    }
+  ],
+  "back_top": "맨 위로",
+  "footnote": "MIT License. 만든 사람 @Cassiiopeia.",
+  "choose": "형식 고르기",
+  "copy": "복사",
+  "copied": "복사했어요.",
+  "copy_failed": "복사하지 못했어요. 직접 선택해 주세요."
+}
