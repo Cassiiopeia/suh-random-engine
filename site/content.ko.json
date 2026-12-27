@@ -91,15 +91,15 @@
     "steps": [
       {
         "h": "저장소와 의존성을 추가합니다",
-        "p": "<code>x.x.x</code>는 최신 버전으로 바꿔 주세요. 저장소가 HTTP라서 Gradle 7 이상은 <code>allowInsecureProtocol</code>이 필요합니다.",
+        "p": "<code>x.x.x</code>는 최신 버전으로 바꿔 주세요.",
         "tabs": [
           {
             "label": "Gradle",
-            "code": "repositories {\n    mavenCentral()\n    maven {\n        url \"http://suh-project.synology.me:9999/repository/maven-releases/\"\n        allowInsecureProtocol = true\n    }\n}\n\ndependencies {\n    implementation 'me.suhsaechan:suh-random-engine:x.x.x'\n}"
+            "code": "repositories {\n    mavenCentral()\n    maven {\n        url \"https://nexus.suhsaechan.kr/repository/maven-releases/\"\n    }\n}\n\ndependencies {\n    implementation 'me.suhsaechan:suh-random-engine:x.x.x'\n}"
           },
           {
             "label": "Maven",
-            "code": "<repositories>\n    <repository>\n        <id>suh-nexus</id>\n        <url>http://suh-project.synology.me:9999/repository/maven-releases/</url>\n    </repository>\n</repositories>\n\n<dependency>\n    <groupId>me.suhsaechan</groupId>\n    <artifactId>suh-random-engine</artifactId>\n    <version>x.x.x</version>\n</dependency>"
+            "code": "<repositories>\n    <repository>\n        <id>suh-nexus</id>\n        <url>https://nexus.suhsaechan.kr/repository/maven-releases/</url>\n    </repository>\n</repositories>\n\n<dependency>\n    <groupId>me.suhsaechan</groupId>\n    <artifactId>suh-random-engine</artifactId>\n    <version>x.x.x</version>\n</dependency>"
           }
         ]
       },
@@ -167,7 +167,7 @@
     "items": [
       {
         "q": "의존성을 받지 못해요.",
-        "a": "Gradle 7 이상은 HTTP 저장소에 <code>allowInsecureProtocol = true</code>가 필요합니다. 저장소 주소에 접근할 수 있는지, 방화벽이 9999 포트를 막지 않는지도 확인해 주세요. 자세한 내용은 <a href=\"https://github.com/Cassiiopeia/suh-random-engine/blob/main/docs/troubleshooting.md\">문제 해결</a> 문서에 있습니다."
+        "a": "저장소 주소가 <code>https://nexus.suhsaechan.kr</code>인지 먼저 확인해 주세요. 예전 주소(<code>suh-project.synology.me:9999</code>)는 더 이상 쓰지 않습니다. 자세한 내용은 <a href=\"https://github.com/Cassiiopeia/suh-random-engine/blob/main/docs/troubleshooting.md\">문제 해결</a> 문서에 있습니다."
       },
       {
         "q": "성인용 닉네임은 어떻게 켜나요?",
