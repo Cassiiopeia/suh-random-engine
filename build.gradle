@@ -58,12 +58,11 @@ publishing {
         mavenLocal()
         maven {
             name = 'nexus'
-            def nexusUrl = project.findProperty('nexusUrl') ?: 'suh-project.synology.me'
-            def nexusPort = project.findProperty('nexusPort') ?: '9999'
-            def releasesRepoUrl = "http://${nexusUrl}:${nexusPort}/repository/maven-releases/"
-            def snapshotsRepoUrl = "http://${nexusUrl}:${nexusPort}/repository/maven-snapshots/"
-            url = version.endsWith('SNAPSHOT') ? snapshotsRepoUrl : releasesRepoUrl
-            allowInsecureProtocol = true
+            url = uri(
+                    version.endsWith('SNAPSHOT')
+                            ? "https://nexus.suhsaechan.kr/repository/maven-snapshots/"
+                            : "https://nexus.suhsaechan.kr/repository/maven-releases/"
+            )
 
             if (project.hasProperty('nexusUsername') && project.hasProperty('nexusPassword')) {
                 credentials {
